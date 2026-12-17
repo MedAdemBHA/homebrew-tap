@@ -1,0 +1,11 @@
+name: Test casks
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - run: brew tap medadembha/tap
+      - run: brew style --cask medadembha/tap/satchel
+      - run: brew install --cask medadembha/tap/satchel
+      - run: test -d /Applications/Satchel.app && xattr -l /Applications/Satchel.app
+      - run: brew uninstall --cask satchel
