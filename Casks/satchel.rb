@@ -15,17 +15,17 @@ cask "satchel" do
     strategy :github_latest
   end
 
-  depends_on macos: :catalina
+  depends_on :macos
 
   app "Satchel.app"
-
-  caveats <<~EOS
-    Satchel is not notarized yet. If macOS says it cannot be opened,
-    right-click Satchel in Applications and choose Open, once.
-  EOS
 
   zap trash: [
     "~/Library/Application Support/io.github.MedAdemBHA.Satchel",
     "~/Library/Caches/io.github.MedAdemBHA.Satchel",
   ]
+
+  caveats <<~EOS
+    Satchel is not notarized yet. If macOS says it cannot be opened,
+    right-click Satchel in Applications and choose Open, once.
+  EOS
 end
