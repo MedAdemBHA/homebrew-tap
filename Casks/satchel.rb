@@ -15,14 +15,14 @@ cask "satchel" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :catalina"
+  depends_on macos: :catalina
 
   app "Satchel.app"
 
-  # the app is not notarized yet, so let it open without the Gatekeeper prompt
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Satchel.app"]
-  end
+  caveats <<~EOS
+    Satchel is not notarized yet. If macOS says it cannot be opened,
+    right-click Satchel in Applications and choose Open, once.
+  EOS
 
   zap trash: [
     "~/Library/Application Support/io.github.MedAdemBHA.Satchel",
