@@ -1,9 +1,9 @@
 cask "satchel" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.3.5"
-  sha256 arm:   "6fb8155c96be7c4d655ae9125ee2eee0f538536404ff8aaabcf93901b5307b7f",
-         intel: "f485e5eecd47ca63a98085cc226c8682582b5b70d00a9d3c5797f190649340e2"
+  version "0.3.6"
+  sha256 arm:   "619e5f119195ac9dfcd4d0e51193d7428155f4666d6d17dcb3d8f438c2053aaa",
+         intel: "14732639ab36657336ed4e024c2f9cccabb53c5c49de3680fc27fd1a79856012"
 
   url "https://github.com/MedAdemBHA/satchel/releases/download/v#{version}/Satchel_#{version}_#{arch}.dmg"
   name "Satchel"
